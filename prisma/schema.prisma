@@ -1,0 +1,193 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  USER
+  ADMIN
+}
+
+enum UploadSessionStatus {
+  OPEN
+  LOCKED
+}
+
+enum Plan {
+  TESTE
+  PADRAO
+  PREMIUM
+}
+
+enum OrderStatus {
+  DRAFT
+  AWAITING_PAYMENT
+  PAID
+  VALIDATING_UPLOAD
+  PROCESSING
+  COMPLETED
+  FAILED
+  DELIVERED
+}
+
+enum PaymentStatus {
+  PENDING
+  CONFIRMED
+  FAILED
+  CANCELED
+}
+
+enum JobStatus {
+  QUEUED
+  RUNNING
+  SUCCEEDED
+  FAILED
+}
+
+model User {
+  id           String          @id @default(cuid())
+  name         String?
+  email        String          @unique
+  passwordHash String?
+  role         UserRole        @default(USER)
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+
+  uploadSessions UploadSession[]
+  orders         Order[]
+  photos         UploadPhoto[]
+}
+
+model Style {
+  id          String      @id @default(cuid())
+  slug        String      @unique
+  name        String
+  description String?
+  coverUrl    String?
+  active      Boolean     @default(true)
+  sortOrder   Int         @default(0)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  orders OrderStyle[]
+}
+
+model UploadSession {
+  id         String              @id @default(cuid())
+  userId     String
+  status     UploadSessionStatus @default(OPEN)
+  photoCount Int                 @default(0)
+  createdAt  DateTime            @default(now())
+  updatedAt  DateTime            @updatedAt
+
+  user   User         @relation(fields: [userId], references: [id])
+  photos UploadPhoto[]
+  orders Order[]
+}
+
+model UploadPhoto {
+  id              String   @id @default(cuid())
+  uploadSessionId String
+  userId          String
+  originalName    String
+  mimeType        String
+  sizeBytes       Int
+  storageKey      String
+  url             String
+  createdAt       DateTime @default(now())
+
+  uploadSession UploadSession @relation(fields: [uploadSessionId], references: [id])
+  user          User          @relation(fields: [userId], references: [id])
+
+  @@index([uploadSessionId])
+}
+
+model Order {
+  id              String      @id @default(cuid())
+  userId          String
+  uploadSessionId String?
+  plan            Plan        @default(TESTE)
+  amountCents     Int
+  currency        String      @default("BRL")
+  status          OrderStatus @default(DRAFT)
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+
+  user         User          @relation(fields: [userId], references: [id])
+  uploadSession UploadSession? @relation(fields: [uploadSessionId], references: [id])
+  styles       OrderStyle[]
+  payment      PaymentAttempt?
+  jobs         GenerationJob[]
+  results      ResultImage[]
+
+  @@index([userId])
+}
+
+model OrderStyle {
+  orderId String
+  styleId String
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  style Style @relation(fields: [styleId], references: [id], onDelete: Cascade)
+
+  @@id([orderId, styleId])
+}
+
+model PaymentAttempt {
+  id          String        @id @default(cuid())
+  orderId     String        @unique
+  provider    String
+  providerRef String?
+  status      PaymentStatus @default(PENDING)
+  rawJson     Json?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+}
+
+model GenerationJob {
+  id        String    @id @default(cuid())
+  orderId   String
+  status    JobStatus @default(QUEUED)
+  progress  Int       @default(0)
+  logs      String?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([status, createdAt])
+}
+
+model ResultImage {
+  id           String   @id @default(cuid())
+  orderId      String
+  url          String
+  thumbnailUrl String?
+  metadata     Json?
+  createdAt    DateTime @default(now())
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId])
+}
+
+model PromptLibraryItem {
+  id         String   @id @default(cuid())
+  source     String
+  sourceUrl  String?
+  category   String?
+  author     String?
+  imageUrl   String?
+  promptText String
+  promptHash String   @unique
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([source, category])
+}

@@ -1,0 +1,13 @@
+name = "meuensaio"
+compatibility_date = "2024-04-05"
+
+# Configuração para servir o frontend estático diretamente pelo Cloudflare Workers
+[assets]
+directory = "src/view"
+binding = "ASSETS"
+
+# O worker principal que vai agir como proxy para a API e servir o frontend
+main = "src/cf-proxy.ts"
+
+# [vars]
+# API_URL = "sua-api.com"

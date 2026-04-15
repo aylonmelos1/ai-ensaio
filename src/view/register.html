@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criar Conta - MeuEnsaio</title>
+    <meta name="description" content="Crie sua conta no MeuEnsaio para gerar fotos profissionais com inteligência artificial.">
+    <link rel="canonical" href="https://meuensaio.aylon.me/register.html">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 2rem 0;
+        }
+        .login-container {
+            padding: 3rem;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-color);
+        }
+        .login-btn {
+            width: 100%;
+            margin-top: 1rem;
+        }
+        .signup-link {
+            margin-top: 1.5rem;
+            display: block;
+            color: var(--text-muted);
+            text-decoration: none;
+        }
+        .signup-link:hover {
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container glass">
+        <a class="logo" href="/" style="justify-content: center; margin-bottom: 2rem;">
+            <img class="logo-mark" src="/images/logo.svg" alt="MeuEnsaio" style="width: 48px; height: 48px;">
+            <span class="logo-text" style="font-size: 2rem;">MeuEnsaio</span>
+        </a>
+        <h2>Crie sua conta</h2>
+        <p style="color: var(--text-muted); margin-bottom: 2rem;">Comece a transformar suas selfies agora mesmo.</p>
+        
+        <form id="register-form" action="dashboard.html" method="GET">
+            <div class="form-group">
+                <label for="name">Nome completo</label>
+                <input type="text" id="name" name="name" required placeholder="Seu nome">
+            </div>
+            <div class="form-group">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email" required placeholder="seu@email.com">
+            </div>
+            <div class="form-group">
+                <label for="password">Senha</label>
+                <input type="password" id="password" name="password" required placeholder="••••••••" minlength="6">
+            </div>
+            <button type="submit" class="btn btn-primary login-btn btn-large" id="register-btn">Criar Conta</button>
+            <p id="error-msg" style="color: #ef4444; margin-top: 1rem; display: none;"></p>
+        </form>
+        
+        <a href="login.html" class="signup-link">Já tem uma conta? Faça login</a>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script>
+        const form = document.getElementById('register-form');
+        const errorMsg = document.getElementById('error-msg');
+        const registerBtn = document.getElementById('register-btn');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            errorMsg.style.display = 'none';
+            registerBtn.textContent = 'Criando conta...';
+            registerBtn.disabled = true;
+
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            try {
+                await window.api.auth.register(name, email, password);
+                window.location.href = 'dashboard.html';
+            } catch (err) {
+                errorMsg.textContent = 'Erro ao conectar. Tente novamente em instantes.';
+                errorMsg.style.display = 'block';
+                registerBtn.textContent = 'Criar Conta';
+                registerBtn.disabled = false;
+
+                // Para fins de demonstração visual (sem backend real 100% online ainda):
+                setTimeout(() => {
+                    console.log('Bypassing register for demonstration');
+                    window.location.href = 'dashboard.html';
+                }, 2000);
+            }
+        });
+    </script>
+</body>
+</html>

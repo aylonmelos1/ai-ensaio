@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Dashboard - MeuEnsaio</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="dashboard-body">
+    <!-- Dashboard Header -->
+    <header class="header dashboard-header glass">
+        <div class="container header-content">
+            <a class="logo" href="/">
+                <img class="logo-mark" src="/images/logo.svg" alt="MeuEnsaio">
+                <span class="logo-text">MeuEnsaio</span>
+            </a>
+            <nav class="nav dashboard-nav">
+                <span class="user-credits">Regenerações: <strong id="credits-count">5</strong></span>
+                <div class="user-profile" id="user-profile-btn">
+                    <div class="avatar">👤</div>
+                    <span>Olá, Usuário</span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Dashboard Layout -->
+    <div class="dashboard-container">
+        
+        <!-- Sidebar / Bottom Nav -->
+        <aside class="sidebar glass">
+            <ul class="sidebar-menu">
+                <li class="active" data-target="tab-ensaios"><a href="#"><span>📸</span> <span class="nav-text">Galeria</span></a></li>
+                <li data-target="tab-novo"><a href="#"><span>✨</span> <span class="nav-text">Novo</span></a></li>
+                <li data-target="tab-creditos"><a href="#"><span>💎</span> <span class="nav-text">Créditos</span></a></li>
+                <li data-target="tab-ajustes"><a href="#"><span>⚙️</span> <span class="nav-text">Ajustes</span></a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            
+            <!-- TAB: GALERIA -->
+            <section id="tab-ensaios" class="dashboard-tab active">
+                <div class="dashboard-header-main">
+                    <h2>Meus Ensaios</h2>
+                    <div class="actions">
+                        <button class="btn btn-outline" id="btn-download-all">Baixar Selecionadas</button>
+                    </div>
+                </div>
+
+                <div class="gallery-grid" id="gallery-grid">
+                    <!-- Imagens injetadas via JS -->
+                </div>
+                
+                <div id="empty-state" class="hidden" style="text-align: center; padding: 4rem 1rem;">
+                    <span style="font-size: 4rem; display: block; margin-bottom: 1rem;">📸</span>
+                    <h3>Você ainda não tem ensaios</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 2rem;">Crie seu primeiro ensaio agora mesmo usando nossa IA.</p>
+                    <button class="btn btn-primary btn-large tab-trigger" data-target="tab-novo">Criar Meu Primeiro Ensaio</button>
+                </div>
+            </section>
+
+            <!-- TAB: NOVO ENSAIO -->
+            <section id="tab-novo" class="dashboard-tab hidden">
+                <div class="dashboard-header-main">
+                    <h2>Criar Novo Ensaio</h2>
+                </div>
+                
+                <div class="glass" style="padding: 2rem; border-radius: var(--border-radius);">
+                    <div class="upload-area" id="upload-area">
+                        <p>Arraste suas fotos aqui ou clique para selecionar</p>
+                        <input type="file" id="file-input" multiple accept="image/*" class="hidden">
+                        <button class="btn btn-secondary" onclick="document.getElementById('file-input').click()">Selecionar Fotos (5 a 10)</button>
+                        <p class="upload-hint" style="color: var(--text-muted); font-size: 0.85rem; margin-top: 1rem;">Regra de ouro: Rosto nítido, sem óculos escuros e boa luz.</p>
+                        <div id="preview-container" class="preview-container"></div>
+                    </div>
+                    
+                    <div class="styles-selection disabled" id="styles-selection">
+                        <h3 style="margin-top: 2rem; margin-bottom: 1rem;">Escolha o Estilo</h3>
+                        <div class="styles-grid-small">
+                            <div class="style-card" data-style="casual">
+                                <span style="font-size: 2rem;">👕</span>
+                                <p>Casual</p>
+                            </div>
+                            <div class="style-card" data-style="executivo">
+                                <span style="font-size: 2rem;">👔</span>
+                                <p>Executivo</p>
+                            </div>
+                            <div class="style-card" data-style="praia">
+                                <span style="font-size: 2rem;">🏖️</span>
+                                <p>Praia</p>
+                            </div>
+                            <div class="style-card" data-style="luxo">
+                                <span style="font-size: 2rem;">🥂</span>
+                                <p>Luxo</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 3rem;">
+                        <button class="btn btn-primary btn-large w-full disabled" id="btn-generate">Gerar Meu Ensaio (Gasta 1 Pacote)</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB: CRÉDITOS / PLANOS -->
+            <section id="tab-creditos" class="dashboard-tab hidden">
+                <div class="dashboard-header-main">
+                    <h2>Comprar Mais</h2>
+                </div>
+                
+                <div class="glass" style="padding: 2rem; border-radius: var(--border-radius); text-align: center; margin-bottom: 2rem;">
+                    <h3>Seu Saldo Atual</h3>
+                    <div style="font-size: 3rem; font-weight: bold; color: var(--primary-color); margin: 1rem 0;">5</div>
+                    <p style="color: var(--text-muted);">Regenerações disponíveis</p>
+                </div>
+
+                <div class="pricing-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+                    <div class="pricing-card glass" style="padding: 2rem;">
+                        <h3>Pacote +1 Ensaio</h3>
+                        <div class="price" style="font-size: 2rem;">R$ 14,90</div>
+                        <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Crie mais um ensaio completo em um novo estilo (20 fotos).</p>
+                        <button class="btn btn-primary w-full">Comprar Ensaio</button>
+                    </div>
+                    
+                    <div class="pricing-card glass" style="padding: 2rem; border-color: var(--primary-color);">
+                        <div class="badge" style="top: -10px;">Popular</div>
+                        <h3>Pacote +10 Regenerações</h3>
+                        <div class="price" style="font-size: 2rem;">R$ 9,90</div>
+                        <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Perfeito se você amou o estilo e quer ver mais variações da IA.</p>
+                        <button class="btn btn-primary w-full">Comprar Regenerações</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB: AJUSTES -->
+            <section id="tab-ajustes" class="dashboard-tab hidden">
+                <div class="dashboard-header-main">
+                    <h2>Ajustes da Conta</h2>
+                </div>
+                
+                <div class="glass" style="padding: 2rem; border-radius: var(--border-radius); max-width: 600px;">
+                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid var(--glass-border);">
+                        <div class="avatar" style="width: 64px; height: 64px; font-size: 2rem;">👤</div>
+                        <div>
+                            <h3 style="margin: 0;">Nome do Usuário</h3>
+                            <p style="color: var(--text-muted);">usuario@email.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group" style="margin-bottom: 1.5rem;">
+                        <label>Alterar Nome</label>
+                        <input type="text" value="Nome do Usuário">
+                    </div>
+                    
+                    <div class="form-group" style="margin-bottom: 2rem;">
+                        <label>Alterar Senha</label>
+                        <input type="password" placeholder="Nova senha">
+                    </div>
+                    
+                    <button class="btn btn-primary" style="margin-bottom: 2rem;">Salvar Alterações</button>
+                    
+                    <div style="border-top: 1px solid var(--glass-border); padding-top: 2rem; margin-top: 2rem;">
+                        <h4 style="color: #ef4444; margin-bottom: 1rem;">Área de Perigo</h4>
+                        <a href="index.html" class="btn btn-outline w-full" style="text-align: center; margin-bottom: 1rem;">Sair da Conta</a>
+                        <button class="btn btn-outline w-full" style="color: #ef4444; border-color: rgba(239, 68, 68, 0.3);">Excluir minha conta e fotos</button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Feedback Toast Mock -->
+    <div id="toast" class="glass hidden" style="position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%); padding: 1rem 2rem; border-radius: 30px; color: white; font-weight: 500; z-index: 1000; background: rgba(16, 185, 129, 0.8); border-color: rgba(16, 185, 129, 0.5);">
+        Ação realizada com sucesso!
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
